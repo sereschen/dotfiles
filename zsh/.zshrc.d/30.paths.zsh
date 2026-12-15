@@ -8,6 +8,17 @@ if [[ "$OSTYPE" == "darwin"* ]] && [[ -d /opt/homebrew ]]; then
   typeset -U path PATH
 fi
 
+# Homebrew MySQL client - optional
+mysql_client_prefix=${HOMEBREW_PREFIX:-}
+if [[ -z "$mysql_client_prefix" ]] && command -v brew &>/dev/null; then
+  mysql_client_prefix=$(brew --prefix 2>/dev/null)
+fi
+if [[ -n "$mysql_client_prefix" && -x "$mysql_client_prefix/opt/mysql-client/bin/mysql" ]] &&
+   [[ ":$PATH:" != *":$mysql_client_prefix/opt/mysql-client/bin:"* ]]; then
+  path=("$mysql_client_prefix/opt/mysql-client/bin" $path)
+fi
+unset mysql_client_prefix
+
 # macOS-specific paths for OpenSSL and PostgreSQL.
 if [[ "$OSTYPE" == "darwin"* ]]; then
   export PATH="/usr/local/opt/openssl/bin:$PATH"

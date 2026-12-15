@@ -18,7 +18,7 @@ This symlinks `.zshrc` → `~/.zshrc` and `.zshrc.d/` → `~/.zshrc.d/`.
 | `.zshrc.d/00.local.env.zsh` | Local secrets (gitignored via `*.local.*`) |
 | `.zshrc.d/10.core.zsh` | Completions, prompt_subst, case-insensitive matching |
 | `.zshrc.d/20.env.zsh` | XDG, EDITOR, NVM_DIR |
-| `.zshrc.d/30.paths.zsh` | Homebrew, pyenv, go, bun, local bin PATH entries |
+| `.zshrc.d/30.paths.zsh` | Homebrew, MySQL client, pyenv, go, bun, and local bin PATH entries |
 | `.zshrc.d/40.integrations.zsh` | Tool init: starship, zsh-autosuggestions, nvm, fzf, uv, sesh, tv |
 | `.zshrc.d/50.aliases.zsh` | Conditional aliases (bat→cat, eza→ls, tree→la) |
 | `.zshrc.d/55.rex-tunnel.zsh` | Foreground SSH tunnel to a remote Rex socket |
@@ -89,6 +89,7 @@ macOS; Linux and a live remote connection were not verified.
 - `eza` — aliased to `ls`
 - `tree` — aliased to `la`
 - `zoxide` — smart `cd` replacement
+- `mysql-client` — adds `mysql` to `PATH` when installed; verified on macOS
 - `sesh` — tmux session manager (shell completions)
 - `television` — tv channel picker
 - OpenSSH and `lsof` — used by the optional `rex-tunnel` command
